@@ -66,3 +66,5 @@ button[aria-pressed="true"], button.primary { background: var(--accent); color: 
   #stats { font-size: 11px; padding: 5px 8px; min-width: 160px; }
   #preview-bar button { padding: 6px 8px; font-size: 12px; }
 }
+
+.note a { color: #ffb554; }

@@ -26,6 +26,8 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+        env:
+          VITE_DEMO: '1' # the public site is a demo; a plain build is the full app
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

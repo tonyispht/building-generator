@@ -3,6 +3,10 @@ import { FORMATS, UNITS, DEFAULT_EXPORT, exportBuilding, exportBatch } from '../
 import { sanitizeConfig, GROUPS } from '../core/index.js';
 import { el } from './dom.js';
 
+// The public web demo is built with VITE_DEMO=1: everything works except model downloads.
+export const DEMO = import.meta.env.VITE_DEMO === '1';
+export const STORE_URL = 'https://tonyispht.itch.io/building-generator';
+
 export function download(data, filename) {
   const url = URL.createObjectURL(new Blob([data], { type: 'application/octet-stream' }));
   const a = el('a', { href: url, download: filename });
@@ -48,13 +52,17 @@ export function exportGroups({ getConfig, getLocks, load }) {
     buttons.forEach((b) => (b.disabled = false));
   }
 
-  const one = el('button', { type: 'button', class: 'primary', id: 'export-one', onclick: () => run(() => exportBuilding(getConfig(), options)) }, 'Download model');
-  const batch = el('button', { type: 'button', id: 'export-batch', onclick: () => run(() => {
+  const one = el('button', { type: 'button', class: 'primary', id: 'export-one', onclick: DEMO ? null : () => run(() => exportBuilding(getConfig(), options)) }, 'Download model');
+  const batch = el('button', { type: 'button', id: 'export-batch', onclick: DEMO ? null : () => run(() => {
     const n = Math.max(1, Math.min(100, Math.floor(Number(count.value)) || 1));
     count.value = n;
     return exportBatch(getConfig(), getLocks(), n, options, { onProgress: (i, total) => (status.textContent = `Building ${i} of ${total}…`) });
   }) }, 'Download batch (.zip)');
   buttons.push(one, batch);
+  if (DEMO) {
+    buttons.forEach((b) => (b.disabled = true));
+    status.append('Downloads are off in this demo. ', el('a', { href: STORE_URL, target: '_blank', rel: 'noopener' }, 'Get the full version'), '.');
+  }
 
   function refresh() {
     drops.textContent = FORMATS[options.format].drops;

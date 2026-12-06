@@ -3,7 +3,7 @@ import { generateBuilding, defaultConfig, sanitizeConfig, applyPalette, applySty
 import { createViewer } from './ui/viewer.js';
 import { createPanel } from './ui/panel.js';
 import { createHistory } from './ui/history.js';
-import { exportGroups } from './ui/export-panel.js';
+import { exportGroups, DEMO, STORE_URL } from './ui/export-panel.js';
 import { el } from './ui/dom.js';
 
 const $ = (id) => document.getElementById(id);
@@ -118,6 +118,10 @@ $('toolbar').append(el('h1', {}, 'Building Generator'),
   el('div', { class: 'bar' }, el('label', { htmlFor: 'seed' }, 'Seed'), seedInput,
     el('button', { type: 'button', class: 'primary', id: 'randomize', onclick: () => setConfig(randomizeConfig(config, locks)) }, 'Randomize')),
   el('div', { class: 'bar' }, undoButton, redoButton));
+if (DEMO) {
+  $('toolbar').append(el('p', { class: 'note', id: 'demo-note' }, 'Demo: model downloads are off. ',
+    el('a', { href: STORE_URL, target: '_blank', rel: 'noopener' }, 'Get the full version')));
+}
 
 window.addEventListener('keydown', (e) => {
   if (!(e.ctrlKey || e.metaKey) || e.target.matches('input[type="text"], input[type="number"]')) return;
