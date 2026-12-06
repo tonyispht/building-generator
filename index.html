@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Building Generator</title>
+  <link rel="icon" href="data:," />
+</head>
+<body>
+  <div id="app">
+    <main id="stage">
+      <canvas id="view" aria-label="3D building preview"></canvas>
+      <div id="stats" aria-live="polite"></div>
+      <div id="preview-bar"></div>
+      <div id="warnings" role="status"></div>
+    </main>
+    <aside id="panel">
+      <header id="toolbar"></header>
+      <div id="groups"></div>
+    </aside>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

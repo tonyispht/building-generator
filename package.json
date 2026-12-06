@@ -1,0 +1,21 @@
+{
+  "name": "building-generator",
+  "version": "1.0.0",
+  "description": "Procedural 3D building generator (client-side, game-ready exports)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --host",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "fflate": "^0.8.3",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "gltf-validator": "^2.0.0-dev.3.10",
+    "vite": "^8.4.1"
+  },
+  "private": true,
+  "type": "module"
+}
