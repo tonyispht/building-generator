@@ -2,6 +2,12 @@
 
 Procedural 3D buildings for games, made entirely in the browser. Vite, vanilla JavaScript and Three.js. No backend, no external models or textures.
 
+- **Try the demo:** https://tonyispht.github.io/building-generator/ (model downloads are off)
+- **Get it ready to run offline ($10):** https://tonyispht.itch.io/building-generator
+- **Or build it yourself** from this source, as below. A normal build is the full app.
+
+Free to build and use, not to resell. The models you make are yours. See [LICENSE.txt](LICENSE.txt).
+
 ## Run it
 
 Needs Node.js 20.19+ or 22.12+.

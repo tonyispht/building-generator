@@ -17,5 +17,6 @@
     "vite": "^8.4.1"
   },
   "private": true,
+  "license": "SEE LICENSE IN LICENSE.txt",
   "type": "module"
 }

@@ -1,0 +1,38 @@
+Building Generator License (source-available, no resale)
+Copyright (c) 2026 tonyispht
+
+"The software" means the Building Generator source code and any app built from it.
+By using the software you accept these terms.
+
+1. WHAT YOU MAY DO
+   - Download, build and run the software, for personal or commercial work.
+   - Change it for your own use.
+   - Share the source code, changed or not, free of charge, as long as this
+     license stays with it unchanged.
+
+2. WHAT YOU MAY NOT DO
+   - Sell, rent or sublicense the software, or any version based on it.
+   - Include it, or its code, in a product or service that people pay for,
+     such as a paid tool, plugin, asset suite or website.
+   - Give away or host ready-to-run builds of it, including the copy sold
+     on itch.io.
+
+3. THE MODELS YOU MAKE ARE YOURS
+   This license puts no limits on the models, textures and files you create
+   with the software. Use, change and sell them however you like, including in
+   commercial games. No credit is needed.
+
+4. OTHER SOFTWARE
+   three.js and fflate are included under their own MIT licenses, and these
+   terms do not limit your rights to them.
+
+5. NO WARRANTY
+   The software is provided "as is", without warranty of any kind. To the
+   extent the law allows, the author is not liable for any claim, loss or
+   damage that comes from the software or its use.
+
+6. ENDING
+   If you break these terms, your permission to use the software ends.
+
+The author keeps all rights not granted here and may offer the software under
+other terms.
