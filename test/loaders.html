@@ -1,0 +1,50 @@
+<!doctype html>
+<meta charset="utf-8">
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
+import { MTLLoader } from 'three/addons/loaders/MTLLoader.js';
+import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+import { PLYLoader } from 'three/addons/loaders/PLYLoader.js';
+import { USDLoader } from 'three/addons/loaders/USDLoader.js';
+
+window.load = async (url) => {
+  const manager = new THREE.LoadingManager();
+  const idle = new Promise((done) => { manager.onLoad = done; setTimeout(done, 4000); });
+  const failed = [];
+  manager.onError = (u) => failed.push(u.slice(0, 80));
+  manager.itemStart('main');
+  const ext = url.split('.').pop();
+  const base = url.slice(0, url.lastIndexOf('/') + 1);
+  let object;
+  if (ext === 'glb' || ext === 'gltf') object = (await new GLTFLoader(manager).loadAsync(url)).scene;
+  else if (ext === 'obj') {
+    const text = await (await fetch(url)).text();
+    const lib = text.match(/^mtllib (.+)$/m);
+    const loader = new OBJLoader(manager);
+    if (lib) {
+      const mtl = await new MTLLoader(manager).setPath(base).setResourcePath(base).loadAsync(lib[1].trim());
+      mtl.preload();
+      loader.setMaterials(mtl);
+    }
+    object = loader.parse(text);
+  } else if (ext === 'stl' || ext === 'ply') {
+    const g = await new (ext === 'stl' ? STLLoader : PLYLoader)(manager).loadAsync(url);
+    object = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: !!g.attributes.color }));
+  } else object = await new USDLoader(manager).loadAsync(url);
+  manager.itemEnd('main');
+  await idle;
+  object.updateMatrixWorld(true);
+  let triangles = 0;
+  const maps = new Set();
+  object.traverse((o) => {
+    if (!o.isMesh) return;
+    triangles += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3;
+    for (const m of [o.material].flat()) if (m.map?.image?.width) maps.add(m.map.uuid);
+  });
+  const size = new THREE.Box3().setFromObject(object).getSize(new THREE.Vector3());
+  return { triangles, textures: maps.size, size: [size.x, size.y, size.z], failed };
+};
+window.ready = true;
+</script>
