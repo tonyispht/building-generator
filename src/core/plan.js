@@ -2,7 +2,7 @@
 // The visual mesh and the collision mesh are both built from this, so they always agree.
 import { makeFootprint, maxSetback, offsetLoop, edgesOf, pointInLoops, rectW, rectD, MIN_SIZE } from './footprint.js';
 
-export const SLAB = 0.2;
+export const SLAB = 0.3;
 export const STAIR = { flight: 0.95, gap: 0.1, riser: 0.19, tread: 0.27, landing: 1.0, headroom: 2.1 };
 
 export function makePlan(cfg, detail, { shellOnly = false } = {}) {

@@ -3,6 +3,7 @@
 Procedural 3D buildings for games, made entirely in the browser. Vite, vanilla JavaScript and Three.js. No backend, no external models or textures.
 
 - **Try the demo:** https://tonyispht.github.io/building-generator/ (model downloads are off)
+- **Walk around in it:** https://tonyispht.github.io/building-generator/city/ (an endless city made by the generator)
 - **Get it ready to run offline ($10):** https://tonyispht.itch.io/building-generator
 - **Or build it yourself** from this source, as below. A normal build is the full app.
 
@@ -132,3 +133,15 @@ python3 test/verify_usd.py         # Pixar USD library and USDZ alignment
 - A real phone. Touch was tested in an emulated mobile browser.
 - Frame rate on low-end hardware. The largest setting (20 floors, 40 × 40 m, Ultra) is about 330,000 triangles and takes a few seconds to build.
 - Heavily damaged "ruins" interiors can have missing floors, so not every upper floor is reachable.
+
+## Endless City demo
+
+`city/` is a first-person demo built on `src/core/`: an endless city where every building comes from the generator, with walkable interiors, day and night, fog, shadows, a city-type picker and full screen.
+
+```bash
+npm run build:city            # one self-contained file: dist-city/index.html
+node city/walk-test.mjs 100   # a robot walks through doors and climbs stairs
+node city/floor-test.mjs      # floor edges are visible from the stairwells
+```
+
+Left thumb walks and right thumb looks. On a keyboard: WASD, Shift to run, drag to look.

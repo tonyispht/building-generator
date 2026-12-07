@@ -143,3 +143,9 @@ export function generateBuilding(input, { merge = true } = {}) {
     dispose: () => (levels || [result]).forEach(disposeBuilding),
   };
 }
+
+/** One low-detail exterior with no interior, for showing a building from a distance. */
+export function generateShell(input) {
+  const cfg = sanitizeConfig(input);
+  return build(cfg, { level: 'low', shellOnly: true, noWeather: true, noDetails: false });
+}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Endless City</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#05070f;color:#f3efe6;font:14px/1.35 system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+  canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+  .box{position:fixed;background:rgba(10,13,24,.68);border:1px solid rgba(255,255,255,.14);border-radius:12px}
+  #card{left:calc(10px + env(safe-area-inset-left));top:calc(10px + env(safe-area-inset-top));padding:8px 12px;max-width:min(calc(100vw - 222px),340px);pointer-events:none}
+  #title{font-weight:700;font-size:15px}#sub,#count{opacity:.75;font-size:12px}
+  #time-box{right:calc(10px + env(safe-area-inset-right));top:calc(10px + env(safe-area-inset-top));display:flex;gap:2px;padding:3px}
+  button,a.btn{font:inherit;color:inherit;background:rgba(10,13,24,.68);border:1px solid rgba(255,255,255,.18);border-radius:10px;min-height:42px;min-width:42px;padding:0 12px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+  #time-box button{border:0;background:none;padding:0 8px}#time-box #full{font-size:20px}#time-box #full[aria-pressed=true]{color:#e9a640}#time{font-variant-numeric:tabular-nums;font-weight:700}
+  #bar{position:fixed;right:calc(10px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+  #run[aria-pressed=true],#choices button[aria-pressed=true]{background:#e9a640;color:#14100a}
+  [hidden]{display:none!important}
+  #menu{position:fixed;inset:0;background:rgba(3,5,12,.72);display:flex;align-items:center;justify-content:center;padding:16px}
+  #menu>div{background:#121628;border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:16px;width:min(340px,100%);max-height:100%;overflow:auto;box-sizing:border-box}
+  #menu h2{margin:0 0 12px;font-size:16px}
+  #choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+  #close{width:100%}
+  #pad{display:none;position:fixed;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;border:2px solid rgba(255,255,255,.3);pointer-events:none}
+  #knob{position:absolute;left:31px;top:31px;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.4)}
+  #help{left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);padding:8px 12px;font-size:12px;width:max-content;max-width:52vw;text-align:center;pointer-events:none;transition:opacity 1s}
+  #loading{left:50%;top:40%;transform:translateX(-50%);padding:8px 14px}
+</style>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div class="box" id="card"><div id="title">Endless City</div><div id="sub">Every building is made by the generator</div><div id="count"></div></div>
+<div class="box" id="time-box"><button id="clock" aria-label="Skip to the next time of day">🕑 <span id="time">20:10</span></button><button id="pause" aria-label="Stop time">❚❚</button><button id="full" aria-label="Full screen" aria-pressed="false" hidden>⛶</button></div>
+<div class="box" id="loading">Building the city…</div>
+<div class="box" id="help">Left thumb walks, right thumb looks. Keyboard: WASD, Shift, drag to look.</div>
+<div id="pad"><div id="knob"></div></div>
+<div id="bar">
+  <a class="btn" href="https://tonyispht.itch.io/building-generator" target="_blank" rel="noopener">Get the generator</a>
+  <button id="quality">Graphics: High</button>
+  <button id="theme">City: Mixed</button>
+  <button id="new">New city</button>
+  <button id="run" aria-pressed="false">Run</button>
+</div>
+<script>setTimeout(()=>{const h=document.getElementById('help');if(h)h.style.opacity=0},9000)</script>
+<div id="menu" role="dialog" aria-label="Choose a city type" hidden><div><h2>What kind of city?</h2><div id="choices"></div><button id="close">Cancel</button></div></div>
+<!--SCRIPT-->
+</body>
+</html>

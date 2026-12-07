@@ -42,7 +42,8 @@ export function buildFloors(mb, plan) {
       const holes = stair && below ? [stair.hole] : [];
       const lowest = i === 0;
       slab(mb, 'floor', [...lv.inner, ...holes], lowest ? lv.y - 0.02 : lv.y - SLAB, lv.y, [!lowest, true]);
-      for (const h of holes) band(mb, 'interior', h, lv.y - SLAB, lv.y, false);
+      // the cut edge faces into the stairwell, where it is seen from
+      for (const h of holes) band(mb, 'interior', h, lv.y - SLAB, lv.y);
     }
     // terrace where this floor steps back from the one below
     if (below && lv.setback - below.setback > 0.01) {
