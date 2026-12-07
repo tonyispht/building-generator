@@ -1,17 +1,11 @@
 // First-person body: a capsule walking against each nearby building's collision mesh.
 import * as THREE from 'three';
-import { Octree } from 'three/addons/math/Octree.js';
 import { Capsule } from 'three/addons/math/Capsule.js';
+import { GridCollider, gridData } from './collision.js';
 
 export const RADIUS = 0.28, HEIGHT = 1.75, EYE = 1.62;
 
-export function makeOctree(tris) {
-  const tree = new Octree();
-  const v = (i) => new THREE.Vector3(tris[i], tris[i + 1], tris[i + 2]);
-  for (let i = 0; i < tris.length; i += 9) tree.addTriangle(new THREE.Triangle(v(i), v(i + 3), v(i + 6)));
-  tree.build();
-  return tree;
-}
+export const makeOctree = (tris, grid = gridData(tris)) => new GridCollider(tris, grid);
 
 export class Player {
   constructor(x = 0, z = 0) {

@@ -177,7 +177,7 @@ export class City {
     }
     const { lot } = entry;
     this.place(group, lot);
-    entry.full = { group, body: { x: lot.x, z: lot.z, turn: lot.turn, tree: makeOctree(r.collision), reach: Math.max(lot.w, lot.d) / 2 + 6 }, stair: r.info.stair };
+    entry.full = { group, body: { x: lot.x, z: lot.z, turn: lot.turn, tree: makeOctree(r.collision, r.grid), reach: Math.max(lot.w, lot.d) / 2 + 6 }, stair: r.info.stair };
     if (entry.shell) entry.shell.visible = false;
     else this.skylineStale = true;
   }

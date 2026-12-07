@@ -1,4 +1,5 @@
 import { buildFull, buildShell } from './builder.js';
+import { gridData } from './collision.js';
 import { texturePixels, TILE_METRES } from '../src/core/textures.js';
 
 const buffers = (o) => Object.values(o).filter(ArrayBuffer.isView).map((a) => a.buffer);
@@ -14,7 +15,8 @@ onmessage = ({ data: { id, kind, config } }) => {
       postMessage({ id, result: r }, buffers(r));
     } else {
       const { meshes, collision, info } = buildFull(config);
-      postMessage({ id, result: { meshes, collision, info } }, [collision.buffer, ...meshes.flatMap(buffers)]);
+      const grid = gridData(collision);
+      postMessage({ id, result: { meshes, collision, grid, info } }, [collision.buffer, ...buffers(grid), ...meshes.flatMap(buffers)]);
     }
   } catch (e) {
     postMessage({ id, error: String(e?.stack || e) });
